@@ -1,0 +1,12 @@
+.test/
+backup/
+__pycache__/
+*.pyc
+*.zip
+*.blend1
+*.log
+*.save
+.env*
+_Fremen.info
+_Fremen.img
+thumbnail.jpg

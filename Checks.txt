@@ -1,0 +1,31 @@
+FREMEN 1.8.0 — The watch changes
+Kenshi with Meitou 0.60.0 / API 11
+
+The active order used 20 mods, including Dustlife 0.18.2, Supply Lines 0.20.2
+and Nitoryu. All 178 records and six noble death links passed FCS checks
+on base data, the active list, the Fremen-last profile and a separate data
+profile with KUO Standalone 1.11.0 first. KUO gameplay was not tested.
+No unresolved references. The 67 existing Rust and Thread - Weapons
+overrides for missing Reactive World records remain.
+
+Headless runs with disposable copies
+  600 ticks with the active code mods, 148 characters, repeatable on one
+  and two threads. LEAF reported its optional debug overlay could not
+  write to its own directory during testing. No other mods were edited.
+  382 ticks with an imprisonment state. Chani did not spawn in captivity.
+  1,660 ticks with Dustlife and Supply Lines. After Stilgar died the
+  simulation spawned one female Scorchlander, Chani, with two Edge Type 3
+  crysknives and two Fedaykin. Following her death and unloading the
+  settlement, a 20-member samurai garrison took over. The ordinary cell
+  became ineligible and the Fedaykin patrol remained eligible. Survivors
+  are left in the world. The final garrison passed the same test across
+  thread counts after an earlier two-squad version diverged.
+  552 ticks with both commanders and Inaba dead. Supply Lines switched
+  the Sietch to UC culture and retained stock. Dustlife recognised UC
+  control. Stoat retained its native damaged variant under UC rule.
+  562 ticks with Supply Lines, Dustlife and Dynamic Names. The allied
+  customer paid 75 cats for Water with (+500%) and 5,195 for Catun No.1.
+  Tested the native tooltip data. No graphical or multiplayer session.
+
+Archive Fremen-1.8.0.zip, 69 files verified
+SHA256 1B6968938383E965F3311EF867D58511E43D330B32FB9AEF30BDF795489034BC

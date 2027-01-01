@@ -1,0 +1,9 @@
+* text=auto
+*.mod binary
+*.zone binary
+*.dds binary
+*.mesh binary
+*.dll binary
+*.bod2 binary
+*.blend binary
+*.png binary
