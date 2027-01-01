@@ -1,4 +1,4 @@
-# Fremen 1.8.0 — The watch changes
+# Fremen 1.9.0 — The garrison
 
 English only. The full mod uses Meitou 0.60.0, code mod API 11. Keep the folder named **Fremen** in Kenshi/mods and enable Fremen.mod. Both paths to the oath and all fifteen Crysknife variants work without a required Workshop mod. Rust and Thread supplies optional clothing. No Workshop models are bundled.
 
@@ -66,14 +66,16 @@ The weapon replaces the Sand Ninja melee and crossbow loadouts. Other factions k
 
 ## Succession at Sietch Tabr
 
-When Stilgar dies, a unique female Scorchlander named Chani takes command at the tower with two Fedaykin. She carries two Edge Type 3 crysknives. Imprisonment alone leaves succession closed. Chani arrives when the original Fremen settlement loads and the tower is available.
+Chani serves as Stilgar’s right hand from the first time the Fremen tower loads. She is a unique female Scorchlander with two Fedaykin, two Edge Type 3 crysknives and combat training comparable to Stilgar’s. Speak to her before and after his death. If Chani dies first, Stilgar stays in command. Capture alone cannot trigger the occupation.
 
-If both commanders die, leave the region with the whole party. Once the area unloads, the United Cities can send a samurai garrison. The ordinary Sand Ninja cell stops spawning during this occupation. The rarer Fedaykin patrol and existing survivors remain. Town takeover restrictions, player ownership, another town version and external holds take precedence. No player kill credit is required.
+Witnesses can raise the alarm over theft or abduction. Carrying Stilgar or Chani through the Sietch in view of the guards can provoke an attack even if the original pickup went unseen.
+
+If both commanders die, leave the region with the whole party. Once the area unloads, the United Cities can send a samurai garrison. The ordinary Sand Ninja cell stops spawning during this occupation. Rare Fedaykin patrols can still spawn. A samurai captain holds the tower and a sergeant occupies the former shop in the Storm House. The troops use the existing interiors. They hunt local Fremen survivors on sight and can execute downed defenders at close range. Recruited companions, prisoners and carried characters are excluded from this sweep. The round building remains a public UC bar day and night. Normal UC hostility still applies, including the penalty for taking the Fremen oath. Town takeover restrictions, player ownership, another town version and external holds take precedence. No player kill credit is required.
 
 ## World mod compatibility
 
 * Dustlife recognises the change of owner. Supply Lines switches to United Cities trade culture and keeps the local stock. Its supply adjustments can affect actual quotes.
-* KUO Standalone has its own siege rules. Fremen yields the succession sequence to KUO when its control marker is present. Only the data load was checked with KUO. It was disabled in the active gameplay tests.
+* KUO Standalone has its own siege rules. Fremen yields the military takeover to KUO when its control marker is present. Only the data load was checked with KUO. It was disabled in the active gameplay tests.
 * Stoat retains its native and third-party outcomes. Inaba's death already selects a damaged United Cities version while Tengu lives in the tested world. Fremen does not redirect that branch, force a siege or add a military bonus for taking Stoat.
 * For the full feature set, enable Fremen after the Rust and Thread modules. Use the complete Fremen directory, including its mesh files and code assembly. No additional Workshop assets are included.
 
@@ -81,11 +83,13 @@ If both commanders die, leave the region with the whole party. Once the area unl
 
 Keep a pre-upgrade save. On activation the mod recognises standard Rust and Thread Sand Ninja weapons and Sahra's old Ninja Blade on living, free Fremen NPCs. It exchanges equipped weapons for a matching pair of Crysknives. A single blade from version 1.2 receives a partner of its grade. The new pairs are tagged to avoid replenishing one lost blade. It also exchanges Sahra's original outfit when her complete old kit and the optional clothing are present. It skips player characters, loose loot and empty weapon slots. An altered loadout may be left unchanged. No save is rewritten by the installer. In-game changes persist when you save.
 
-If the town has already fallen or an older save never generated Sahra, try a new game for comparison. To roll back, restore the previous Fremen folder and a save made before 1.8.0. Disabling the mod cannot restore items already exchanged in a saved world.
+If the town has already fallen or an older save never generated Sahra, try a new game for comparison. To roll back, restore the previous Fremen folder and a save made before 1.9.0. Disabling the mod cannot restore items already exchanged in a saved world.
 
 ## Checks and limitations
 
-The development checks use the Forgotten Construction Set reader, Blender 5.3 with Lucius Kenshi IO, and Meitou's headless tools. The active profile contained 20 mods, including Nitoryu, Dustlife and Supply Lines. A second data check placed Fremen last. The official editor restores the old Sand Ninja names if Bandits loads after Fremen. All 178 static records, weapon grades and six noble world-state links were checked. The load report has zero unresolved references and 67 pre-existing missing overrides for Reactive World in Rust and Thread - Weapons. The installer left all other mods unchanged.
+The development checks use the Forgotten Construction Set reader, Blender 5.3 with Lucius Kenshi IO, and Meitou's headless tools. The active profile contained 20 mods, including Nitoryu, Dustlife and Supply Lines. A second data check placed Fremen last. The official editor restores the old Sand Ninja names if Bandits loads after Fremen. All 192 static records, weapon grades and six noble world-state links were checked. The load report has zero unresolved references and 67 pre-existing missing overrides for Reactive World in Rust and Thread - Weapons. The installer left all other mods unchanged.
+
+Use single player. Repeated headless tests near the occupied Fremen tower showed differences in Meitou's AggroSystem even in a peaceful control run. A second test using an existing character did not reproduce the theft response. The neutral visitor check confirmed access to the UC bartender dialogue. A full transaction at that bar remains unverified. See Checks.txt in the repository.
 
 The gallery uses Blender lighting. The in-game likeness of Jamis, the graphical client's lighting, animation fit on every race, multiplayer, every possible town takeover and six live noble kills have not been tested.
 

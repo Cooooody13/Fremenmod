@@ -131,8 +131,16 @@ public sealed partial class Delivery
                 var s=pop.Sites.First(x=>x.Record.Id==Sietch);
                 var stoat=pop.Sites.First(x=>x.Record.Id=="2601-gamedata.base");
                 var table=w.Characters;
+                if(mode.Contains("guard19") && tick==3){
+                    int old=Enumerable.Range(0,table.HighWater).First(i=>table.Cold(i)?.IsPlayer==true);
+                    player=mode.Contains("native")?table.IdOf(old):ps.SpawnIntoPlayerSquad(w,table.Cold(old)!.SquadId,"95710-__Mourn.mod",new(15396,-58459));
+                }
                 if(tick==5){
-                    player=table.IdOf(Enumerable.Range(0,table.HighWater).First(i=>table.Cold(i)?.IsPlayer==true));
+                    if(mode.Contains("guard19")){
+                        for(int i=0;i<table.HighWater;i++)if(table.Cold(i)?.IsPlayer==true && i!=player.Slot)
+                            table.Place(i,new(-12400,2831,-68400),0,Meitou.Simulation.Movement.CharacterTask.Idle);
+                        pop.Relations.Set(pop.PlayerFaction,pop.Relations.Find(People),mode.Contains("ally")?100:0);
+                    }else player=table.IdOf(Enumerable.Range(0,table.HighWater).First(i=>table.Cold(i)?.IsPlayer==true));
                     var pos=table.Previous[player.Slot].Position;
                     Console.WriteLine($"START18 {mode} {pos} town={s.Replacement?.Id??s.Town.Id} current={ps.StatusOf(s.Index)} chani={w.Uniques.Find(Chani)?.State} inaba={w.Uniques.StateOf("51712-Dialogue.mod")} emperor={w.Uniques.StateOf("59583-Dialogue.mod")}");
                     if(mode.Contains("lock"))ps.HoldTown(s.Index,true);
@@ -142,8 +150,8 @@ public sealed partial class Delivery
                     if(mode.Contains("inaba"))w.Uniques.Died("51712-Dialogue.mod",false,-1);
                 }
                 bool actual=mode.Contains("actual");
-                if(actual && (tick==190 || (tick==540 && mode.Contains("fall")))){
-                    var target=tick==190?Stilgar:Chani;
+                if(actual && (tick==420 || (tick==540 && mode.Contains("fall")))){
+                    var target=(tick==420)!=mode.Contains("reverse")?Stilgar:Chani;
                     var slot=Enumerable.Range(0,table.HighWater).First(i=>table.Cold(i)?.RecordId==target);
                     var who=table.IdOf(slot);
                     table.Cold(slot)!.Medical!.Kill(null);
@@ -163,10 +171,44 @@ public sealed partial class Delivery
                     typeof(PopulationSystem).GetField("_focus",(System.Reflection.BindingFlags)36)!.SetValue(ps,new System.Numerics.Vector3(15396,1227,-58459));
                     table.Place(player.Slot,new(15396,1227,-58459),0,Meitou.Simulation.Movement.CharacterTask.Idle);
                 }
+                if(mode.Contains("visitor") && tick==410){
+                    var host=w.Squads.All.First(x=>x.TemplateId==Canteen && !x.Dead).Leader;
+                    var visitor=ps.SpawnIntoPlayerSquad(w,table.Cold(player.Slot)!.SquadId,"95710-__Mourn.mod",new(15396,-58459));
+                    pop.Relations.Set(pop.PlayerFaction,pop.Relations.Find(Empire),0);
+                    table.Place(visitor.Slot,table.Previous[host.Slot].Position+new System.Numerics.Vector3(2,0,0),0,Meitou.Simulation.Movement.CharacterTask.Idle);
+                    player=visitor;
+                }
                 if(tick==160 && mode.Contains("inaba"))Console.WriteLine("INABA18 check="+ps.CheckOverrides(w,stoat.Index));
+                if(mode.Contains("guard19") && tick>=335){
+                    if(tick==335){
+                        broker=table.IdOf(Enumerable.Range(0,table.HighWater).First(i=>table.Cold(i)?.RecordId==Stilgar));
+                        table.Place(player.Slot,table.Previous[broker.Slot].Position+new System.Numerics.Vector3(3,0,1),0,Meitou.Simulation.Movement.CharacterTask.Idle);
+                    }
+                    var f=pop.Relations.Find(People);
+                    if(tick==385){
+                        var cs=w.SystemOf<CrimeSystem>()!;
+                        if(mode.Contains("abduct")){
+                            table.Cold(broker.Slot)!.Medical!.KnockOut(120,null);
+                            table.Place(player.Slot,table.Previous[broker.Slot].Position+new System.Numerics.Vector3(2,0,0),0,Meitou.Simulation.Movement.CharacterTask.Idle);
+                            w.Commands.Enqueue(new Meitou.Simulation.Carrying.PickUpOrder([player],broker){Tick=w.Tick+1});
+                        }else if(!mode.Contains("quiet")){
+                            var take=new GoodsTaken(w.Tick,player,f,broker,"",Water,1,true);
+                            w.SystemOf<Succession>()!.GoodsTaken(w,take);
+                        }
+                        Console.WriteLine($"CASE19 {mode} lawless={cs.Factions.Lawless(f)} relation={pop.Relations.Get(f,pop.PlayerFaction)}");
+                    }
+                    if(tick is 380 or 392 or 405 or 420 or 475 or 520 or 610){
+                        var co=w.SystemOf<Meitou.Simulation.Combat.CombatSystem>()!;
+                        var attackers=w.Squads.All.Where(x=>x.Faction==f).SelectMany(x=>x.Members).Where(x=>co.TargetOf(x.Slot,x.Generation)==(player.Slot,player.Generation));
+                        Console.WriteLine($"CRIME19 {tick} player={player} hp={table.Previous[player.Slot].Health} carried={table.Cold(player.Slot)?.Carrying} victim={broker} targets={string.Join(",",attackers.Select(x=>Person(w,x)?.Name))}");
+                    }
+                }
                 if(tick is 40 or 115 or 220 or 330 or 430 or 520 or 680 or 740 or 970 or 1100 or 1220 or 1500 or 1650){
                     var ch=Enumerable.Range(0,table.HighWater).Where(i=>table.Cold(i)?.RecordId==Chani).Select(i=>table.Cold(i)!).ToArray();
                     var garrison=w.Squads.All.Where(x=>x.Town==s.Index && !x.Dead).ToArray();
+                    if(tick is 520 or 1650){
+                        foreach(var group in garrison)Console.WriteLine($"B19 {group.TemplateId} house={group.HomeBuilding?.InstanceId} interior={group.HomeBuilding?.LayoutName(false)} owner={group.HomeBuilding?.OwnerFactionId} faction={group.Faction} shop={group.Shop!=null} public={w.Fixtures.IsPublic(group.HomeBuilding?.Key??"")} canTalk={w.SystemOf<DialogueSystem>()?.CanTalk(w,group.Leader.Slot,player)}");
+                    }
                     var method=typeof(PopulationSystem).GetMethod("TemplateUsable",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public);
                     object? Can(string id)=>method?.GetParameters().Length==1?method.Invoke(ps,[id]):null;
                     Console.WriteLine($"STATE18 {tick} stil={w.Uniques.StateOf(Stilgar)} chani={w.Uniques.StateOf(Chani)} n={ch.Length} both={ps.States.IsTrue(Id(362))} lost={ps.States.IsTrue(Id(363))} ready={ps.StatusOf(s.Index)} town={s.Replacement?.Id??s.Town.Id} owner={pop.FactionOfSite(s.Index)} uc={pop.Relations.Find(Empire)} cell={Can(Cell)} scouts={Can(Scouts)} stoat={stoat.Replacement?.Id??stoat.Town.Id} pending={ps.OverridePending(s.Index)} blocked={w.NoTakeovers} refs={s.Record.OverrideTown.Count}");

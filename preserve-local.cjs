@@ -16,8 +16,8 @@ function mod(path) {
   assert.equal(rows.size,data.rows.length)
   return {header:file.subarray(0,p+4),rows}
 }
-const old=mod('backup/prior-1.8/portable/Fremen.mod')
-const local=mod('backup/prior-1.8/installed/Fremen.mod')
+const old=mod('backup/prior-1.9/portable/Fremen.mod')
+const local=mod('backup/prior-1.9/installed/Fremen.mod')
 const next=mod('Fremen/Fremen.mod')
 const out=new Map(local.rows)
 for(const [id,row] of next.rows) {
@@ -34,7 +34,7 @@ for(const [id,row] of next.rows) {
 }
 const count=Buffer.alloc(4)
 count.writeInt32LE(out.size)
-const output='.test/Fremen-local-1.8.mod'
+const output='.test/Fremen-local-1.9.mod'
 fs.writeFileSync(output,Buffer.concat([local.header,count,...[...out.values()].map(x=>x.bytes)]))
 const check=mod(output)
 assert(check.header.equals(local.header))

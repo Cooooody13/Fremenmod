@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Meitou.Data.Fcs;
 using Meitou.Simulation.Aggro;
+using Meitou.Simulation.Crime;
 using Meitou.Simulation.Dialogue;
 using Meitou.Simulation.Ai;
 using Meitou.Simulation.Locks;

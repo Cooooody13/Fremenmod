@@ -123,8 +123,8 @@ record(73,dlg(96161),'Sand ninja tower',1,{}, {dialogs:[[sid(3),1],[sid(4),1]]})
 const chance = {'chance permanent':100,'chance temporary':100,'repetition limit':0,'score bonus':0,'target is type':0}
 // A successor commands her own guard. The original HQ and its roster survive.
 record(1,sid(360),'Chani',0,{
-  unique:true,named:false,'female chance':100,'combat stats':58,'stealth stats':64,
-  'unarmed stats':35,'ranged stats':38,'armour grade':3,'NPC class':8,
+  unique:true,named:false,'female chance':100,'combat stats':60,'stealth stats':60,
+  'unarmed stats':30,'ranged stats':38,'armour grade':3,'NPC class':8,
   'faction importance':1,'wears uniform':true
 },{race:[[base(18019),100]],'dialogue package':[[sid(365),0,100]],
   clothing:[[base(2151),1,100],[base(2159),1,100],[base(18917),1,100],['45556-changes_otto.mod',1,100]],
@@ -146,9 +146,48 @@ record(13,sid(364),'Sietch Tabr',0,{
   'no-foliage range':375,type:9
 },{'world state':[[sid(362),1]],faction:[['defaultEmpireFactionSID']],
   residents:[['54289-rebirth.mod',1,2]]})
-record(73,sid(365),'Chani | Fedaykin',0,{}, {dialogs:[[sid(366),1]]})
+// A distinct id lets Meitou rebuild only the old occupation when the area unloads.
+record(13,sid(379),'Sietch Tabr',0,{
+  'is public':true,'residents override':true,'town radius mult':1,'size radius':350,
+  'no-foliage range':375,type:6
+},{'world state':[[sid(362),1]],faction:[['defaultEmpireFactionSID']],
+  residents:[[sid(375),1,3],[sid(376),1,2],[sid(377),1,4]]})
+// Dedicated assignments leave the Empire's other towns and vendors intact.
+record(73,sid(380),'Garrison canteen',0,{}, {dialogs:[[sid(381),1]],inheritsFrom:[[base(2794),0,100]]})
+record(18,sid(381),'Garrison canteen | Trade',0,{...chance,'score bonus':45,monologue:false,locked:false,
+  'one at a time':false,'for enemies':false,tag:'Fremen'}, {lines:[[sid(382)]]})
+line(382,0,"The captain gets the first pot. After that, anyone with cats can eat here.",[383,384])
+line(383,1,"What are you serving?",[],{effects:[['183-gamedata.quack'],[base(3153)]]})
+line(384,1,"Just resting my feet.")
+record(52,sid(375),'Sietch Tabr | UC canteen',0,{
+  'building designation':3,'layout interior':'Bar','layout exterior':'Bar Sign',
+  'is trader':true,'dont multiply':true,'initial door state':1,'public day':true,'public night':true,
+  'sell home':false,'buy mult':1,'public beds':true,'bed usage cost':150,'force speed':3,
+  'vendor money':25000,'vendors fill total amount':130,'vendors refresh time':24
+},{faction:[['defaultEmpireFactionSID']],leader:[[base(1187),1]],'dialog leader':[[sid(380),0,100]],squad:[[base(1189),2,3]],
+  'AI packages':[[base(3108),0,100]],'building dislike':[['4104-D-TwoStorey.mod'],['3384-TwoStorey.mod']],
+  vendors:[[base(1973),100],[dlg(58057),5]]})
+for(const tower of [true,false]){
+  record(52,sid(tower?376:377),tower?'Samurai command post':'Samurai barracks',0,{
+    'building designation':tower?2:0,'layout interior':tower?'Barracks':'General Shop','layout exterior':'banners',
+    'building name':tower?'Samurai command post':'Samurai barracks','initial door state':1,
+    'dont multiply':true,'public day':false,'public night':false,'sell home':false,
+    'force speed':3,'vendors fill total amount':30,'vendors refresh time':72
+  },{faction:[['defaultEmpireFactionSID']],leader:[[tower?base(2161):'54293-rebirth.mod',1]],
+    squad:[['54290-rebirth.mod',tower?7:9,tower?7:9],[base(2160),2,2]],
+    'AI packages':[['51420-rebirth.mod',0,100]],'dialog leader':[[dlg(9831)]],'dialog squad':[[dlg(9831)]],
+    'building dislike':[[base(727)],[tower?'3384-TwoStorey.mod':'4104-D-TwoStorey.mod']],
+    vendors:[['vendArmor',100],[base(1027),100],[base(1973),600]]})
+}
+record(110,sid(371),'Death of Stilgar',0,{'player involvement':false},{'NPC is':[[dlg(51676),0]]})
+record(73,sid(365),'Chani | Fedaykin',0,{}, {dialogs:[[sid(366),1],[sid(372),1]]})
+record(18,sid(372),'The right hand',0,{...chance,'score bonus':45,monologue:false,locked:false,
+  'one at a time':false,'for enemies':false,tag:'Fremen'}, {'is character':[[sid(360),1]],'world state':[[sid(371),0]],lines:[[sid(373)]]})
+line(373,0,"Stilgar asks how many blades we can spare. I ask how many men we can afford to lose. That's why we sit on opposite sides of the same table.",[374,369])
+line(374,1,"Who keeps the count?",[378])
+line(378,0,"I do. See those marks on the doorpost? One for each watch that came home. I can tell you the names behind every gap.")
 record(18,sid(366),'The watch changes',0,{...chance,'score bonus':45,monologue:false,locked:false,
-  'one at a time':false,'for enemies':false,tag:'Fremen'}, {'is character':[[sid(360),1]],lines:[[sid(367)]]})
+  'one at a time':false,'for enemies':false,tag:'Fremen'}, {'is character':[[sid(360),1]],'world state':[[sid(371),1]],lines:[[sid(367)]]})
 line(367,0,"Stilgar kept the count on this doorpost. One notch for every watch that came home. Tonight I make the cut.",[368,369])
 line(368,1,"Who holds the tower now?",[370])
 line(369,1,"May the next watch come home whole.")
@@ -178,7 +217,7 @@ for(const [i,title,intro,choice] of [
   line(n+1,1,choice,[],{effects:[['183-gamedata.quack'],[base(3153)]]})
   line(n+2,1,"Who runs this place?",[n+4])
   line(n+3,1,"Maybe later.")
-  line(n+4,0,"Stilgar holds the tower. Sahra keeps the water ledger. If you want your name in it, ask her yourself.")
+  line(n+4,0,"The Fedaykin hold the tower. Sahra keeps the water ledger. If you want your name in it, ask her yourself.")
 }
 const proofs=targets.map((_,i)=>40+i)
 line(10,0,"A traveller may drink once at our expense. For a second cup I need a name to enter in the ledger. What brings you to Sietch Tabr?",[11,...proofs,18])

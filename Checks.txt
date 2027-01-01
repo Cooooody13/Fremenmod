@@ -1,3 +1,32 @@
+FREMEN 1.9.0 — The garrison
+Meitou 0.60.0 with API 11
+
+192 records and six noble death conditions passed the FCS checks on base
+data, the active profile, Fremen last and a separate KUO data profile.
+KUO gameplay remains untested. All gameplay checks used disposable copies.
+
+The final 540-tick occupation run with Dustlife and Supply Lines matched
+across runs and thread counts. The external hold delayed the handover.
+All three buildings had UC squads with 26 residents in total. The round
+bar was public and a neutral visitor could speak to the barman. No actual
+purchase was tested there. Stoat followed its native damaged variant.
+
+During development a 530-tick migration from the old outpost matched
+across runs. Killing Chani first left Stilgar in command. After both
+deaths and a reload the UC held the Sietch. Some local survivors were
+still present. Their complete elimination was not verified.
+
+A simulated caught theft with a fresh human visitor and a pickup of
+Stilgar provoked attacks. A peaceful visitor remained unharmed. Another
+theft test with an existing character showed no attack in the sampled
+window. These scenarios and the reverse death order showed AggroSystem
+differences between repeated runs, including the peaceful control.
+The 0.61.0 abduction smoke test also showed a difference. Multiplayer
+synchronisation and the graphical client remain unverified.
+
+Archive Fremen-1.9.0.zip, 69 files verified
+SHA256 DCEFA5CDFED4941DEC329A5C215675FCA118F70DF5502B3A2157E89D33FE9676
+
 FREMEN 1.8.0 — The watch changes
 Kenshi with Meitou 0.60.0 / API 11
 

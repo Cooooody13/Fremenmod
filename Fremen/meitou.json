@@ -1,6 +1,6 @@
 {
   "id": "FremenCactusDen",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "apiVersion": 11,
   "gameVersion": ">=0.60.0",
   "assemblies": ["FremenDelivery.dll"],
